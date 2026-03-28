@@ -10,6 +10,22 @@ interface FilterPageProps {
   params: Promise<{ slug: string[] }>;
 }
 
+export async function generateMetadata({ params }: FilterPageProps) {
+  const { slug } = await params;
+  const tag = slug && slug[0] !== "all" ? slug[0] : 'All';
+
+  return {
+    title: `Notes - ${tag} | NoteHub`,
+    description: `Browse notes filtered by ${tag} in NoteHub`,
+    openGraph: {
+      title: `Notes - ${tag} | NoteHub`,
+      description: `Browse notes filtered by ${tag} in NoteHub`,
+      url: `/notes/filter/${slug ? slug.join('/') : 'all'}`,
+      images: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+    },
+  };
+}
+
 export default async function FilterPage({ params }: FilterPageProps) {
   const { slug: slugParams } = await params;
   const tag = slugParams && slugParams[0] !== "all" ? slugParams[0] : undefined;
