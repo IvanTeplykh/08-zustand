@@ -8,8 +8,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Create note | NoteHub',
     description: 'Create a new note in NoteHub',
-    url: '/notes/action/create',
-    images: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+    url: 'https://example.com/notes/action/create',
+    images: [
+      {
+        url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+      },
+    ],
   },
 };
 
